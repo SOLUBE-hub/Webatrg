@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", "Hiragino Kaku Gothic ProN", "Meiryo", system-ui, sans-serif;
+    --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+    --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #090d14;
+    color: #e2e8f0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .font-serif-editorial {
+    font-family: var(--font-serif);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes flameFlicker {
+  0% {
+    transform: scale(1) rotate(-2deg);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.06, 0.96) rotate(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.95, 1.04) rotate(-1deg);
+    opacity: 0.88;
+  }
+}
+
+@keyframes matchSparkFlash {
+  0% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-flame {
+  animation: flameFlicker 0.9s infinite alternate ease-in-out;
+}
+
+.animate-match-flash {
+  animation: matchSparkFlash 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes mouseGnawBob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  30% {
+    transform: translate3d(-2px, 1px, 0) rotate(-4deg);
+  }
+  65% {
+    transform: translate3d(2px, -1px, 0) rotate(3deg);
+  }
+}
+
+@keyframes paperCrumbleFall {
+  0% {
+    opacity: 0.95;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--fall-x, 12px), 56px, 0) rotate(var(--fall-rot, 65deg)) scale(0.7);
+  }
+}
+
+@keyframes pageChewTremor {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-1.5px, 1px, 0);
+  }
+  50% {
+    transform: translate3d(1.5px, -1px, 0);
+  }
+  75% {
+    transform: translate3d(-1px, -0.5px, 0);
+  }
+}
+
+.animate-mouse-gnaw {
+  animation: mouseGnawBob 0.24s infinite ease-in-out;
+}
+
+.animate-paper-crumble {
+  animation: paperCrumbleFall 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-page-tremor {
+  animation: pageChewTremor 0.22s infinite linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-flame,
+  .animate-match-flash,
+  .animate-mouse-gnaw,
+  .animate-paper-crumble,
+  .animate-page-tremor {
+    animation: none;
+  }
+}
